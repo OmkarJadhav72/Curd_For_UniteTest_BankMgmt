@@ -34,7 +34,7 @@ namespace BankMgmt.Application.Services
             return data;
         }
 
-        public Bank GetBankById(int Id)
+        public Bank BankById(int Id)
         {
             var data = _context.Bank.Find(Id);
             return data;

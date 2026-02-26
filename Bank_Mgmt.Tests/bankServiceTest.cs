@@ -84,7 +84,7 @@ namespace BankMgmt.Tests
             var service = new BankService(context);
 
             // Act
-            var result = service.GetBankById(bank.BankId);
+            var result = service.BankById(bank.BankId);
 
             // Assert
             Assert.NotNull(result);

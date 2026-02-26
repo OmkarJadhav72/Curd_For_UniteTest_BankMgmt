@@ -43,7 +43,7 @@ namespace BankMgmt.UI.Controllers
         {
             var model = new BankViewModel
             {
-                BankInfo = _service.GetBankById(id),
+                BankInfo = _service.BankById(id),
                 BankList = _service.GetAllBank()
             };
 
