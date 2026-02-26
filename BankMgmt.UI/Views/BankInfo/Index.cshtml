@@ -1,0 +1,92 @@
+﻿@model BankMgmt.UI.Models.BankViewModel
+
+@{
+    ViewData["Title"] = "Bank Management";
+}
+
+<h2>Bank Management</h2>
+
+
+
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" asp-for="BankInfo.BankId" />
+
+    <div>
+        <label>Bank Name</label>
+        <input asp-for="BankInfo.BankName" class="form-control" />
+        <span asp-validation-for="BankInfo.BankName" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Location</label>
+        <input asp-for="BankInfo.BankLocation" class="form-control" />
+        <span asp-validation-for="BankInfo.BankLocation" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>IFSC Code</label>
+        <input asp-for="BankInfo.IFSCCode" class="form-control" />
+        <span asp-validation-for="BankInfo.IFSCCode" class="text-danger"></span>
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-primary">
+        @(Model.BankInfo.BankId == 0 ? "Save" : "Update")
+    </button>
+</form>
+
+<hr />
+
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Bank Name</th>
+            <th>Location</th>
+            <th>IFSC Code</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.BankList != null && Model.BankList.Any())
+        {
+            foreach (var item in Model.BankList)
+            {
+                <tr>
+                    <td>@item.BankId</td>
+                    <td>@item.BankName</td>
+                    <td>@item.BankLocation</td>
+                    <td>@item.IFSCCode</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.BankId" class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <form asp-action="DeleteConfirmed"
+                              asp-route-id="@item.BankId"
+                              method="post"
+                              style="display:inline;">
+                            @Html.AntiForgeryToken()
+                            <button type="submit"
+                                    class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Are you sure?')">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="5">No records found.</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
